@@ -5,11 +5,15 @@ const RECENTLY_PLAYED_ENDPOINT = "https://api.spotify.com/v1/me/player/recently-
 function setCorsHeaders(req, res) {
   const allowedOrigin = process.env.ALLOWED_ORIGIN || "https://lilyjge.github.io";
   const origin = req.headers.origin;
+  const isLocalPreview =
+    origin &&
+    (origin.startsWith("http://localhost:") || origin.startsWith("http://127.0.0.1:"));
 
-  if (!origin || origin === allowedOrigin || origin.startsWith("http://localhost:")) {
+  if (!origin || origin === allowedOrigin || isLocalPreview) {
     res.setHeader("Access-Control-Allow-Origin", origin || allowedOrigin);
   }
 
+  res.setHeader("Vary", "Origin");
   res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 }
@@ -145,7 +149,7 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  res.setHeader("Cache-Control", "s-maxage=30, stale-while-revalidate=120");
+  res.setHeader("Cache-Control", "no-store");
 
   try {
     const accessToken = await getAccessToken();
