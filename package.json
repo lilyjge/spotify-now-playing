@@ -1,0 +1,16 @@
+{
+  "name": "spotify-now-playing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vercel API for displaying Spotify currently playing or recently played tracks.",
+  "scripts": {
+    "dev": "vercel dev",
+    "token": "node scripts/get-refresh-token.js"
+  },
+  "devDependencies": {
+    "vercel": "^34.3.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
